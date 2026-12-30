@@ -1,4 +1,4 @@
-// Nolan Life: scroll engine, page-computed numbers, chrome (menu, side label, timecode, sound).
+// Nolan Life: scroll engine, page-computed numbers, chrome (menu, side label, timecode, sound, release notes).
 // scenes.js loads first and registers window.SCENES (canvas and DOM scenes) and window.Sound.
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -71,6 +71,24 @@ $('#menu-list').innerHTML = sections.filter((s) => s.id && s.id !== 'top').map((
 menuBtn.addEventListener('click', () => { menu.showModal(); menuBtn.setAttribute('aria-expanded', 'true'); });
 menu.addEventListener('close', () => menuBtn.setAttribute('aria-expanded', 'false'));
 menu.addEventListener('click', (e) => { if (e.target === menu || e.target.closest('a')) menu.close(); });
+
+// ---------- version and release notes ----------
+// Every change that ships raises VER and adds its note at the top of NOTES. The foot of the page shows both.
+const VER = '1.2.0';
+const NOTES = [
+  ['1.2.0', '2026-12-30', ['With a mouse, the arrow is now a dot that inverts whatever is under it, so it shows on every scene. Over a link or a button it swells into a lens. Phones and tablets are unchanged.', 'The page now shows its version at the foot, with this list of what is new.']],
+  ['1.1.0', '2026-12-30', ['Every film now closes on what happened around it: pictures, one story from the making, and its awards.', 'Two new parts about the man: Off the set, and Honours.']],
+  ['1.0.0', '2026-10-31', ['First version: thirteen films, each with its own scroll scene and its own sound.']],
+];
+const notes = $('#notes');
+const verBtn = $('#ver');
+if (verBtn && notes) {
+  const block = ([v, d, lines]) => `<h3>${v} · ${d}</h3><ul>${lines.map((l) => `<li>${l}</li>`).join('')}</ul>`;
+  verBtn.textContent = `Version ${VER} · what is new`;
+  notes.innerHTML = `<form method="dialog"><button class="menu-x">Close</button></form><h2>What is new</h2>${block(NOTES[0])}${NOTES.length > 1 ? `<details><summary>Earlier versions</summary>${NOTES.slice(1).map(block).join('')}</details>` : ''}`;
+  verBtn.addEventListener('click', () => notes.showModal());
+  notes.addEventListener('click', (e) => { if (e.target === notes) notes.close(); });
+}
 
 // ---------- sound ----------
 const soundBtn = $('#sound');
