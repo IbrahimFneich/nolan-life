@@ -543,6 +543,69 @@ html:not(.fx-on) .fz-bw { clip-path: inset(0 0 0 50%); }
   .sq { translate: 0 -12svh; }
   .sq-cap { bottom: auto; top: 54px; }
 }
+:root { --kit-hi: var(--kodak); --kit-lo: var(--safelight); --kit-w: 900; --kit-wb: 800; --kit-fvs: 'wdth' 125; }
+/* ---------- around the film: pictures, one story from the making, the awards ----------
+   The last block of a chapter. The same three parts serve the two bands about the man (.home and .honours).
+   --ar on a picture is its width over its height: in a row, every picture then comes out at one height.
+   --kit-hi and --kit-lo are this site's bright and dark accents; --kit-w, --kit-wb and --kit-fvs its display weights. */
+.around { padding-block: 0 clamp(72px, 13vh, 150px); display: grid; gap: clamp(44px, 8vh, 88px); }
+.around > .kicker { margin: 0; padding-top: 26px; border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent); text-align: center; }
+.around > .kicker + * { margin-top: calc(-1 * clamp(20px, 4vh, 44px)); }
+.pics { display: flex; justify-content: center; align-items: flex-start; gap: 14px; }
+.pic { flex: var(--ar, 1.5) 1 0; min-width: 0; margin: 0; }
+.pics[data-n="1"] .pic { flex: 0 1 min(100%, 720px, calc(var(--ar, 1.5) * 64svh)); }
+.pics[data-n="2"] { max-width: 1040px; margin-inline: auto; }
+.pic img { display: block; width: 100%; height: auto; filter: grayscale(1) contrast(1.08); background: #151515; }
+.pic figcaption { margin-top: 10px; font-size: 11.5px; letter-spacing: .02em; text-transform: none; text-align: left; }
+.pic figcaption b { display: block; margin-bottom: 3px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
+.pic figcaption b::before, .awards .won .aw-r::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; background: var(--acc, var(--kit-hi)); }
+.pic figcaption span { opacity: .7; }
+.pic figcaption i { display: block; margin-top: 3px; font-style: normal; opacity: .55; }
+.story { display: grid; gap: 18px; justify-items: center; }
+.story .kicker { margin: 0; }
+.story-h { margin: 0; font-family: var(--display); font-weight: var(--kit-w, 800); font-variation-settings: var(--kit-fvs, normal); font-size: clamp(2rem, 5.4vw, 4.8rem); line-height: 1; letter-spacing: .02em; text-transform: uppercase; text-align: center; }
+.story > p:not(.kicker) { max-width: 58ch; font-size: 1.08rem; text-align: left; }
+.story-q { margin: 10px 0 0; text-align: center; }
+.story-q p { max-width: 30ch; margin-inline: auto; font-style: italic; font-weight: 300; font-size: clamp(1.35rem, 2.6vw, 2.2rem); line-height: 1.22; text-wrap: balance; }
+.story-q cite { display: block; margin-top: 12px; font-style: normal; opacity: .65; }
+.awards-k { margin: 0 0 14px; opacity: .7; text-align: center; }
+.awards { list-style: none; margin: 0 auto; padding: 0; max-width: 940px; text-align: left; }
+.awards li { display: grid; grid-template-columns: 7.4rem minmax(0, 1fr) auto; gap: 4px 22px; align-items: baseline; padding: 12px 0; border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent); }
+.awards li:last-child { border-bottom: 1px solid color-mix(in srgb, currentColor 16%, transparent); }
+.aw-r { opacity: .6; }
+.awards .won .aw-r { opacity: 1; }
+.aw-w b { font-family: var(--display); font-weight: var(--kit-wb, 700); font-variation-settings: var(--kit-fvs, normal); letter-spacing: .02em; text-transform: uppercase; margin-right: .45em; }
+.aw-b { opacity: .6; text-align: right; }
+.aw-note { margin: 16px auto 0; max-width: 940px; opacity: .7; text-align: center; text-transform: none; letter-spacing: .02em; font-size: 12px; }
+
+/* the two bands about the man */
+.home .wrap, .honours .wrap { padding-block: clamp(90px, 16vh, 180px); display: grid; gap: clamp(40px, 7vh, 76px); }
+.home .kicker, .home .sect-h, .honours .kicker, .honours .sect-h { margin-bottom: 0; }
+.home .sect-h, .honours .sect-h { margin-top: calc(-1 * clamp(20px, 4vh, 44px)); }
+.home .rules li { border-top-color: rgb(21 20 19 / .22); }
+.home .rules b { color: var(--kit-lo); }
+.home .pic figcaption b::before { background: var(--kit-lo); }
+.honours .facts { margin-top: 0; }
+.honours .awards li { grid-template-columns: 4.6rem minmax(0, 1fr) auto; }
+.honours .aw-r { font-size: 13px; opacity: 1; font-variant-numeric: tabular-nums; }
+.ph-list { margin-top: 12px; }
+.ph-list summary { cursor: pointer; }
+.ph-list ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 9px; font-size: .9rem; line-height: 1.4; }
+
+@media (max-width: 860px) {
+  /* a row of pictures scrolls sideways, and the next one shows at the edge; every picture sits in the same
+     3:2 mount, so the captions line up and no card leaves a gap */
+  .pics { justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(-1 * var(--gut)); padding-inline: var(--gut); scroll-padding-inline: var(--gut); }
+  .pics::-webkit-scrollbar { display: none; }
+  .pics[data-n="2"] { max-width: none; margin-inline: calc(-1 * var(--gut)); }
+  .pic { flex: 0 0 80vw; scroll-snap-align: start; }
+  .pic img { aspect-ratio: 3 / 2; object-fit: contain; }
+  .pics[data-n="1"] .pic img { aspect-ratio: auto; }
+  .pics[data-n="1"] { justify-content: center; }
+  .pics[data-n="1"] .pic { flex: 0 1 min(100%, calc(var(--ar, 1.5) * 60svh)); }
+  .awards li, .honours .awards li { grid-template-columns: auto minmax(0, 1fr); }
+  .aw-w { grid-column: 1 / -1; grid-row: 2; }
+}
 @media (max-width: 600px) {
   #hud-note { display: none; }
   .crossing .sig-k { display: none; }
